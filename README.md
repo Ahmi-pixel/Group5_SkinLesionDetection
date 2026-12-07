@@ -105,6 +105,7 @@ app.py            Gradio demo
 predict.py        command-line prediction (shares code with app.py)
 run_all.sh        baseline -> train -> evaluate
 slides/           Group5_SkinLesionDetection_Slides.pptx
+report/           Group5_SkinLesionDetection_Report.docx (final project report)
 examples/         6 test images for the demo
 outputs/          models/best_model.pt, metrics/ (JSON + results_table.csv), figures/
 ```
