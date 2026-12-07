@@ -11,11 +11,17 @@ the validation set, it shows an "UNCERTAIN" warning.
 NOT A MEDICAL DIAGNOSIS.
 """
 
-import gradio as gr
-from PIL import Image
+import os
 
-from src import config as C
-from predict import Predictor, DISCLAIMER
+# Privacy: switch off Gradio's usage telemetry BEFORE gradio is imported, so this app
+# makes no calls to Gradio's servers. Uploaded images are processed only on this computer.
+os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
+
+import gradio as gr                          # noqa: E402  (must come after the line above)
+from PIL import Image                        # noqa: E402
+
+from src import config as C                  # noqa: E402
+from predict import Predictor, DISCLAIMER    # noqa: E402
 
 predictor = Predictor()                     # load the model once, at start-up
 
@@ -52,7 +58,11 @@ def classify(image):
     return labels, "\n\n".join(lines), r["gradcam"], view_28
 
 
-with gr.Blocks(title="DermaMNIST Skin Lesion Classifier") as demo:
+# Gradio keeps temporary copies of uploaded images in its cache folder. delete_cache=(600, 600)
+# removes every copy older than 10 minutes, checking every 10 minutes (and all of them when the
+# app restarts). analytics_enabled=False turns off telemetry for this app.
+with gr.Blocks(title="DermaMNIST Skin Lesion Classifier", analytics_enabled=False,
+               delete_cache=(600, 600)) as demo:
     gr.Markdown("# Skin Lesion Classification (DermaMNIST)\n"
                 "Group 5 · Artificial Intelligence · University of Lahore")
     gr.Markdown(f"> **Disclaimer:** {DISCLAIMER}")

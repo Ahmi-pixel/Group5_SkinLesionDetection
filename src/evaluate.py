@@ -204,7 +204,9 @@ def main():
     # ---- 7. Tables ----
     dump(all_metrics, "test_metrics.json")
     table = pd.DataFrame(rows)
-    table[TABLE_KEYS] = table[TABLE_KEYS].round(4)
+    # Round once, to the 3 decimals used in the README, slides and report. (Rounding to 4 and
+    # then displaying 3 would round twice and could be off by 0.001.)
+    table[TABLE_KEYS] = table[TABLE_KEYS].round(3)
     table.to_csv(C.METRIC_DIR / "results_table.csv", index=False)
     print("  wrote metrics/results_table.csv")
     print(table.to_string(index=False))

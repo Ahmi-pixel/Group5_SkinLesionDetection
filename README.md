@@ -61,13 +61,13 @@ All numbers are on the **test set (2005 images)**, copied from [outputs/metrics/
 |---|---|---|---|---|---|---|---|---|---|
 | Majority class | 0.669 | 0.143 | 0.115 | 0.500 | 0.000 | 0.000 | 1.000 | 0.500 | 0.001 |
 | LogReg (pixels) | 0.531 | 0.483 | 0.353 | 0.851 | 0.453 | 0.513 | 0.778 | 0.733 | 0.043 |
-| Random forest (features) | 0.719 | 0.381 | 0.377 | 0.883 | 0.430 | 0.503 | 0.904 | 0.848 | 0.199 |
+| Random forest (features) | 0.719 | 0.381 | 0.377 | 0.883 | 0.430 | 0.503 | 0.905 | 0.847 | 0.199 |
 | RBF SVM (features) | 0.728 | 0.304 | 0.328 | 0.875 | 0.251 | 0.360 | 0.947 | 0.850 | 0.036 |
-| CNN-A (seed 42) | 0.755 | 0.558 | 0.566 | 0.917 | 0.502 | 0.633 | 0.894 | 0.877 | 0.154 |
-| CNN-B (seed 42) | 0.780 | 0.511 | 0.537 | 0.939 | 0.408 | 0.548 | 0.938 | 0.909 | 0.027 |
-| CNN-C (seed 42) | 0.748 | 0.604 | 0.574 | 0.935 | 0.583 | 0.714 | 0.870 | 0.901 | 0.026 |
-| CNN-C + TTA, 3 seeds (mean ± std) | 0.738 ± 0.014 | 0.582 ± 0.029 | 0.555 ± 0.032 | 0.930 ± 0.008 | 0.544 ± 0.061 | 0.684 ± 0.029 | 0.872 ± 0.007 | 0.893 ± 0.010 | 0.028 ± 0.007 |
-| **Final: CNN-C seed 42 + TTA + temp. scaling** | **0.755** | **0.620** | **0.586** | **0.938** | **0.560** | **0.719** | **0.877** | **0.906** | **0.020** |
+| CNN-A (seed 42) | 0.755 | 0.559 | 0.566 | 0.917 | 0.502 | 0.633 | 0.894 | 0.877 | 0.154 |
+| CNN-B (seed 42) | 0.781 | 0.511 | 0.537 | 0.939 | 0.408 | 0.548 | 0.938 | 0.909 | 0.027 |
+| CNN-C (seed 42) | 0.748 | 0.604 | 0.573 | 0.935 | 0.583 | 0.714 | 0.870 | 0.901 | 0.027 |
+| CNN-C + TTA, 3 seeds (mean ± std) | 0.738 ± 0.014 | 0.582 ± 0.030 | 0.555 ± 0.032 | 0.930 ± 0.008 | 0.544 ± 0.062 | 0.685 ± 0.029 | 0.871 ± 0.007 | 0.893 ± 0.010 | 0.028 ± 0.007 |
+| **Final: CNN-C seed 42 + TTA + temp. scaling** | **0.755** | **0.620** | **0.585** | **0.938** | **0.561** | **0.719** | **0.877** | **0.906** | **0.020** |
 | Published: ResNet-18 (28px), MedMNIST v2 | 0.735 | – | – | 0.917 | – | – | – | – | – |
 
 **Ablation, chosen on validation** (seed 42; val macro F1 from [train_summary.json](outputs/metrics/train_summary.json)):
@@ -132,7 +132,7 @@ The dataset (about 20 MB) is downloaded automatically to `data/` on the first ru
 - **Skin-type bias.** HAM10000 comes mostly from light-skinned European patients (Austria and Australia). Expect **worse performance on darker skin types**, which are common in Pakistan. The model must not be used on such patients without new, representative data and re-validation.
 - **Out-of-distribution input.** The model was trained on dermoscopy images. Ordinary phone photos (different lighting, zoom, blur, hair, non-skin images) are out of distribution, and the model will still output a confident-looking class. The UNCERTAIN warning helps only partly.
 - **Not a diagnostic device.** It is not clinically validated and not approved by any regulator. The app shows a clear "not a medical diagnosis" disclaimer on every page.
-- **Privacy.** Skin images are sensitive health data. The demo runs locally, does not store uploads and sends nothing to external servers. Real deployment would need consent, secure storage and compliance with data-protection rules.
+- **Privacy.** Skin images are sensitive health data. The demo runs locally: uploaded images never leave the computer, Gradio's telemetry is switched off, and the temporary copies Gradio keeps of uploads are deleted automatically (after 10 minutes, and when the app restarts). Real deployment would need consent, secure storage and compliance with data-protection rules.
 - **Misuse risks.** A "low risk" output could falsely reassure someone and delay care, and a "high risk" output could cause anxiety. For these reasons we show a malignant-risk score instead of a yes/no answer, add an UNCERTAIN warning and always advise seeing a dermatologist.
 
 ## AI assistance disclosure
