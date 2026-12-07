@@ -1,0 +1,16 @@
+{
+  "published": {
+    "model": "ResNet-18 (28px), MedMNIST v2",
+    "auc": 0.917,
+    "acc": 0.735
+  },
+  "ours_final": {
+    "auc": 0.9380958596627197,
+    "acc": 0.7551122194513715
+  },
+  "ours_3seed_mean": {
+    "auc": 0.9298851416963805,
+    "acc": 0.7379883624272652
+  },
+  "source": "Yang et al. (2023), MedMNIST v2, Scientific Data 10:41, Table 4"
+}

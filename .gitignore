@@ -1,0 +1,22 @@
+# Python virtual environment (each person creates their own)
+venv/
+.venv/
+# Raw dataset cache downloaded by medmnist (re-downloaded automatically)
+data/
+*.npz
+# Python bytecode
+__pycache__/
+*.pyc
+# Large classical-baseline models (re-created by src/baseline.py)
+outputs/models/baselines.joblib
+# Gradio / editor clutter
+.gradio/
+flagged/
+.vscode/
+.idea/
+.DS_Store
+# Not part of the submission: kept locally only
+slides/make_slides.py
+docs/
+# Intermediate checkpoints (best_model.pt is the one the app uses; re-created by src/train.py)
+outputs/models/cnn_*.pt

@@ -1,0 +1,152 @@
+{
+  "grid": [
+    {
+      "model": "Majority class",
+      "params": {},
+      "val_macro_f1": 0.11452466291175968,
+      "val_balanced_accuracy": 0.14285714285714285,
+      "seconds": 0.0
+    },
+    {
+      "model": "LogReg (pixels)",
+      "params": {
+        "C": 0.0001
+      },
+      "val_macro_f1": 0.3104031546346026,
+      "val_balanced_accuracy": 0.42412014952998556,
+      "seconds": 28.1
+    },
+    {
+      "model": "LogReg (pixels)",
+      "params": {
+        "C": 0.001
+      },
+      "val_macro_f1": 0.3334836971408911,
+      "val_balanced_accuracy": 0.44744857543452393,
+      "seconds": 49.6
+    },
+    {
+      "model": "LogReg (pixels)",
+      "params": {
+        "C": 0.01
+      },
+      "val_macro_f1": 0.3282734195503187,
+      "val_balanced_accuracy": 0.43611956012424397,
+      "seconds": 82.9
+    },
+    {
+      "model": "Random forest (features)",
+      "params": {
+        "max_depth": 10,
+        "class_weight": null
+      },
+      "val_macro_f1": 0.2555198440842784,
+      "val_balanced_accuracy": 0.2383237202909334,
+      "seconds": 4.5
+    },
+    {
+      "model": "Random forest (features)",
+      "params": {
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      },
+      "val_macro_f1": 0.33850460380605657,
+      "val_balanced_accuracy": 0.3580498810007007,
+      "seconds": 5.1
+    },
+    {
+      "model": "Random forest (features)",
+      "params": {
+        "max_depth": 20,
+        "class_weight": null
+      },
+      "val_macro_f1": 0.2838010478107673,
+      "val_balanced_accuracy": 0.25703434064089803,
+      "seconds": 6.5
+    },
+    {
+      "model": "Random forest (features)",
+      "params": {
+        "max_depth": 20,
+        "class_weight": "balanced_subsample"
+      },
+      "val_macro_f1": 0.26560139456012916,
+      "val_balanced_accuracy": 0.23936237296893031,
+      "seconds": 6.5
+    },
+    {
+      "model": "Random forest (features)",
+      "params": {
+        "max_depth": null,
+        "class_weight": null
+      },
+      "val_macro_f1": 0.28186046956454974,
+      "val_balanced_accuracy": 0.2568331388003519,
+      "seconds": 6.3
+    },
+    {
+      "model": "Random forest (features)",
+      "params": {
+        "max_depth": null,
+        "class_weight": "balanced_subsample"
+      },
+      "val_macro_f1": 0.25035138025127346,
+      "val_balanced_accuracy": 0.22821221017942328,
+      "seconds": 6.5
+    },
+    {
+      "model": "RBF SVM (features)",
+      "params": {
+        "C": 1,
+        "class_weight": null
+      },
+      "val_macro_f1": 0.34371484274917424,
+      "val_balanced_accuracy": 0.32719353457058376,
+      "seconds": 53.1
+    },
+    {
+      "model": "RBF SVM (features)",
+      "params": {
+        "C": 1,
+        "class_weight": "balanced"
+      },
+      "val_macro_f1": 0.3347373464210972,
+      "val_balanced_accuracy": 0.32209769996655246,
+      "seconds": 82.9
+    },
+    {
+      "model": "RBF SVM (features)",
+      "params": {
+        "C": 10,
+        "class_weight": null
+      },
+      "val_macro_f1": 0.34099077151652496,
+      "val_balanced_accuracy": 0.3169273391755828,
+      "seconds": 61.3
+    },
+    {
+      "model": "RBF SVM (features)",
+      "params": {
+        "C": 10,
+        "class_weight": "balanced"
+      },
+      "val_macro_f1": 0.3413712653376884,
+      "val_balanced_accuracy": 0.31914568647589725,
+      "seconds": 57.6
+    }
+  ],
+  "chosen": {
+    "Majority class": {},
+    "LogReg (pixels)": {
+      "C": 0.001
+    },
+    "Random forest (features)": {
+      "max_depth": 10,
+      "class_weight": "balanced_subsample"
+    },
+    "RBF SVM (features)": {
+      "C": 1,
+      "class_weight": null
+    }
+  }
+}

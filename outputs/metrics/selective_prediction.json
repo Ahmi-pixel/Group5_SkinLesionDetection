@@ -1,0 +1,10 @@
+{
+  "threshold": 0.67,
+  "target_val_accuracy": 0.9,
+  "val_coverage": 0.6031904287138584,
+  "val_selective_accuracy": 0.9008264462809917,
+  "test_coverage": 0.6099750623441397,
+  "test_selective_accuracy": 0.919869174161897,
+  "test_full_accuracy": 0.7551122194513715,
+  "test_malignant_flagged_uncertain": 0.673469387755102
+}

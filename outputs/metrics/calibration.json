@@ -1,0 +1,7 @@
+{
+  "temperature": 0.95,
+  "val_ece_before": 0.03089748511642426,
+  "val_ece_after": 0.028639467977217614,
+  "test_ece_before": 0.025975255850247306,
+  "test_ece_after": 0.02013791401190056
+}
